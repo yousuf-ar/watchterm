@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "watchterm"
+version = "0.1.0"
+description = "Real-time, zero-config terminal performance monitoring for Python: live CPU/memory dashboard, line-level bottleneck heatmap and exportable reports."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "watchterm contributors" }]
+keywords = [
+    "profiler",
+    "profiling",
+    "monitoring",
+    "terminal",
+    "tui",
+    "performance",
+    "memory",
+    "cpu",
+    "tracemalloc",
+    "psutil",
+    "rich",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+dependencies = [
+    "rich>=13.0.0",
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+watchterm = "watchterm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["watchterm*"]
+
+[tool.setuptools.package-data]
+watchterm = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

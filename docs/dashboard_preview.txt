@@ -1,0 +1,26 @@
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│  watchterm   demo_pipeline.py   pid 2809   up 00:03   CPU 5.0% ●   MEM 79.5 MB (+50.2 MB) ●                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────── Resources ───────────────────────╮╭───────── Watched functions — top by total time ─────────╮
+│ CPU  ▁█▁▁▁▁▄▁▁▁▆▁▁▁▁  5.0% (avg 15.7%)                  ││ function            calls       avg       max       min │
+│ MEM  ▁▆▆▆▆▆▆▆▆▆█████  79.5 MB (peak 79.5 MB)            ││ stage.transform         1  998.6 ms  998.6 ms  998.6 ms │
+│ samples 15 @ 0.20s · 2 cores · heap 13.3 MB             ││ stage.load              1  272.9 ms  272.9 ms  272.9 ms │
+│                                                         ││                                                         │
+│                                                         ││                                                         │
+│                                                         ││                                                         │
+│                                                         ││                                                         │
+│                                                         ││                                                         │
+│                                                         ││                                                         │
+╰─────────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
+╭────────── Bottleneck heatmap — slowest lines ───────────╮╭───────────── Memory growth by line — peak ──────────────╮
+│ line                       time    hits  share          ││ line                  source           growth  share    │
+│ render_preview.py:25   800.1 ms       1  █████░░░   63% ││ render_preview.py:20  return [{"id":  12.8 MB  ████████ │
+│ render_preview.py:20   272.8 ms  60,001  ██░░░░░░   21% ││                       i, "value": i                     │
+│ render_preview.py:26   198.5 ms  60,001  █░░░░░░░   16% ││                       % 23} for i in                    │
+│                                                         ││                       range(rows)]                      │
+│                                                         ││ render_preview.py:41  ).Dashboard(s…    312 B  ░░░░░░░░ │
+│                                                         ││ render_preview.py:38  ) as session:     232 B  ░░░░░░░░ │
+│                                                         ││ render_preview.py:23  @watch(label=…    170 B  ░░░░░░░░ │
+│                                                         ││ render_preview.py:18  @watch(label=…    146 B  ░░░░░░░░ │
+│                                                         ││                                                         │
+╰─────────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────╯
