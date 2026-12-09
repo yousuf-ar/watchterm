@@ -4,7 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "watchterm"
-version = "0.1.0"
+# Version lives in watchterm/_version.py — single source of truth used by the
+# release workflow's tag guard (see docs/RELEASING.md).
+dynamic = ["version"]
 description = "Real-time, zero-config terminal performance monitoring for Python: live CPU/memory dashboard, line-level bottleneck heatmap and exportable reports."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -49,6 +51,9 @@ dev = ["pytest>=7.0"]
 
 [project.scripts]
 watchterm = "watchterm.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "watchterm._version.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["watchterm*"]

@@ -26,9 +26,12 @@ def _cli(*args, timeout=180):
 
 
 def test_cli_version():
+    from watchterm import __version__
+
     proc = _cli("--version")
     assert proc.returncode == 0, proc.stderr
-    assert "0.1.0" in proc.stdout
+    assert __version__ in proc.stdout
+    assert "watchterm" in proc.stdout
 
 
 def test_cli_run_requires_target():
