@@ -50,6 +50,9 @@ dev = ["pytest>=7.0"]
 [project.scripts]
 watchterm = "watchterm.cli:main"
 
+[project.entry-points.pytest11]
+watchterm = "watchterm.pytest_plugin"
+
 [tool.setuptools.packages.find]
 include = ["watchterm*"]
 

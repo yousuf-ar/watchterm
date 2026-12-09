@@ -135,6 +135,22 @@ to the script. Use ` -- ` to forward flags that clash with watchterm's own:
 watchterm run my_script.py -- --export value-meant-for-the-script
 ```
 
+## Profiling pytest
+
+When pytest and watchterm are installed in the same environment, opt in to one
+CPU and memory report for the whole test session:
+
+```bash
+pytest --watchterm
+pytest --watchterm-export=report.json
+pytest -s --watchterm
+```
+
+Exporting also enables monitoring. With pytest's default output capture,
+watchterm skips the live dashboard and prints the summary at the end. Use
+`-s` with an interactive terminal for the live dashboard. Functions already
+decorated with `@watch` appear in the session's function statistics.
+
 ## Decorator API
 
 ```python
